@@ -1,0 +1,76 @@
+#######################################
+# Syntax Coloring Map For LumiBOT
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+LumiBot	KEYWORD1
+DriverTrain	KEYWORD1
+GPIO	KEYWORD1
+Servo	KEYWORD1
+PWM	KEYWORD1
+ADC	KEYWORD1
+Pins	KEYWORD1
+I2CAddr	KEYWORD1
+ADCConst	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+init	KEYWORD2
+update	KEYWORD2
+
+forward	KEYWORD2
+backward	KEYWORD2
+turnLeft	KEYWORD2
+turnRight	KEYWORD2
+stop	KEYWORD2
+leftMotor	KEYWORD2
+rightMotor	KEYWORD2
+leftMotorTime	KEYWORD2
+rightMotorTime	KEYWORD2
+drive	KEYWORD2
+leftBusy	KEYWORD2
+rightBusy	KEYWORD2
+
+pinMode	KEYWORD2
+digitalWrite	KEYWORD2
+digitalRead	KEYWORD2
+setPullUp	KEYWORD2
+enableInterrupt	KEYWORD2
+readInterruptCapture	KEYWORD2
+
+setFrequency	KEYWORD2
+write	KEYWORD2
+off	KEYWORD2
+allOff	KEYWORD2
+sleep	KEYWORD2
+wake	KEYWORD2
+
+setGain	KEYWORD2
+setDataRate	KEYWORD2
+analogRead	KEYWORD2
+raw	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+AIN1	LITERAL1
+AIN2	LITERAL1
+BIN1	LITERAL1
+BIN2	LITERAL1
+PWMA	LITERAL1
+PWMB	LITERAL1
+SDA	LITERAL1
+SCL	LITERAL1
+INTA	LITERAL1
+TX	LITERAL1
+RX	LITERAL1
+MCP23017	LITERAL1
+PCA9685	LITERAL1
+ADS1115	LITERAL1
+kVref	LITERAL1

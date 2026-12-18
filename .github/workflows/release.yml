@@ -1,0 +1,41 @@
+name: Publish Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify tag matches library.properties version
+        run: |
+          set -euo pipefail
+          tag_version="${GITHUB_REF_NAME#v}"
+          library_version="$(sed -n 's/^version=//p' library.properties | tr -d '\r\n')"
+          if [ -z "$library_version" ] || [ "$tag_version" != "$library_version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match library.properties version '${library_version}'"
+            exit 1
+          fi
+
+      - uses: arduino/arduino-lint-action@v3
+        with:
+          library-manager: submit
+          compliance: specification
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists"
+          else
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          fi
