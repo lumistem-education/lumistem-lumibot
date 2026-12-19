@@ -1,6 +1,6 @@
-#include "LumiBot.h"
+#include "LumiBOT.h"
 
-namespace LumiBot {
+namespace LumiBOT {
 
     namespace {
         bool gWireStarted = false;

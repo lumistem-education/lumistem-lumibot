@@ -10,7 +10,7 @@ Thư viện gói gọn phần cứng trên board thành các class:
 - `PWM`: xuất PWM 12-bit qua chip PCA9685.
 - `ADC`: đọc 4 kênh analog qua chip ADS1115, trả về phần trăm theo điện áp tham chiếu.
 
-Các chân I2C được khởi tạo tự động theo `LumiBot::Pins` (SDA 6, SCL 7).
+Các chân I2C được khởi tạo tự động theo `LumiBOT::Pins` (SDA 6, SCL 7).
 
 ## Cài đặt
 
@@ -44,9 +44,9 @@ arduino-cli lib install LumiBOT
 Ví dụ sau khởi tạo driver động cơ và cho robot chạy tới với tốc độ 200/255:
 
 ```cpp
-#include <LumiBot.h>
+#include <LumiBOT.h>
 
-LumiBot::DriverTrain motors;
+LumiBOT::DriverTrain motors;
 
 void setup() {
     Serial.begin(115200);
@@ -66,7 +66,7 @@ Các lớp cần gọi `init()` trước khi sử dụng. Với `GPIO`, `Servo`,
 ### DriverTrain — động cơ DC
 
 ```cpp
-LumiBot::DriverTrain motors;
+LumiBOT::DriverTrain motors;
 motors.init();
 
 motors.forward(200);              // đi tới, tốc độ 0-255
@@ -83,12 +83,12 @@ motors.leftMotorTime(180, 1000);  // chạy bánh trái 1 giây rồi tự dừn
 
 Các lệnh `leftMotorTime()` / `rightMotorTime()` không blocking: hãy gọi `motors.update()` đều trong `loop()` để tự dừng khi hết thời gian. `leftBusy()` và `rightBusy()` cho biết bánh xe còn đang chạy theo thời gian hay không.
 
-Chân điều khiển mặc định trong `LumiBot::Pins`: `AIN1=4`, `AIN2=5`, `BIN1=3`, `BIN2=2`, `PWMA=9`, `PWMB=8`.
+Chân điều khiển mặc định trong `LumiBOT::Pins`: `AIN1=4`, `AIN2=5`, `BIN1=3`, `BIN2=2`, `PWMA=9`, `PWMB=8`.
 
 ### GPIO — MCP23017
 
 ```cpp
-LumiBot::GPIO gpio;
+LumiBOT::GPIO gpio;
 if (gpio.init()) {
     gpio.pinMode(0, OUTPUT);
     gpio.digitalWrite(0, HIGH);
@@ -102,7 +102,7 @@ Chip MCP23017 có địa chỉ I2C `0x20`, 16 chân (0-15). Interrupt có thể 
 ### Servo — PCA9685
 
 ```cpp
-LumiBot::Servo servo;
+LumiBOT::Servo servo;
 if (servo.init()) {
     servo.setFrequency(50.0f);   // tần số mặc định là 50 Hz
     servo.write(0, 90.0f);       // kênh 0, góc 0-180 độ
@@ -114,7 +114,7 @@ Dải xung được ánh xạ từ 0.5 ms đến 2.5 ms. Hãy kiểm tra lại d
 ### PWM — PCA9685
 
 ```cpp
-LumiBot::PWM pwm;
+LumiBOT::PWM pwm;
 if (pwm.init()) {
     pwm.setFrequency(1000.0f);   // tần số mặc định là 1000 Hz
     pwm.write(0, 2048);          // kênh 0, độ phân giải 12-bit (0-4095)
@@ -130,14 +130,14 @@ Chip PCA9685 có địa chỉ I2C `0x40`, kênh 0-15.
 ### ADC — ADS1115
 
 ```cpp
-LumiBot::ADC adc;
+LumiBOT::ADC adc;
 if (adc.init()) {
     adc.setGain(GAIN_ONE);
     float percent = adc.analogRead(0);  // kênh 0-3, trả về 0.00-100.00%
 }
 ```
 
-Chip ADS1115 có địa chỉ I2C `0x49`. `analogRead(channel)` trả về phần trăm điện áp so với `LumiBot::ADCConst::kVref` (mặc định 3.257 V), giới hạn trong 0-100% và làm tròn 2 chữ số thập phân. Kênh lớn hơn 3 trả về `0.0f`.
+Chip ADS1115 có địa chỉ I2C `0x49`. `analogRead(channel)` trả về phần trăm điện áp so với `LumiBOT::ADCConst::kVref` (mặc định 3.257 V), giới hạn trong 0-100% và làm tròn 2 chữ số thập phân. Kênh lớn hơn 3 trả về `0.0f`.
 
 Hàm `analogRead()` là thao tác **blocking**: nó bắt đầu một lần chuyển đổi đơn và chờ đến khi hoàn tất, vì vậy tránh gọi liên tục trong các ứng dụng cần đáp ứng thời gian thực.
 

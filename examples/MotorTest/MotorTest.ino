@@ -1,6 +1,6 @@
-#include <LumiBot.h>
+#include <LumiBOT.h>
 
-LumiBot::DriverTrain motors;
+LumiBOT::DriverTrain motors;
 
 void setup() {
     Serial.begin(115200);

@@ -1,7 +1,7 @@
-#include <LumiBot.h>
+#include <LumiBOT.h>
 
-LumiBot::PWM PWM;
-LumiBot::ADC adc;
+LumiBOT::PWM PWM;
+LumiBOT::ADC adc;
 
 void setup() {
     Serial.begin(115200);

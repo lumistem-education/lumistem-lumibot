@@ -6,7 +6,7 @@
 # Datatypes (KEYWORD1)
 #######################################
 
-LumiBot	KEYWORD1
+LumiBOT	KEYWORD1
 DriverTrain	KEYWORD1
 GPIO	KEYWORD1
 Servo	KEYWORD1

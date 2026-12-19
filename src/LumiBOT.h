@@ -8,7 +8,7 @@
 #include <Adafruit_MCP23X17.h>
 #include <Adafruit_PWMServoDriver.h>
 
-namespace LumiBot {
+namespace LumiBOT {
 
     namespace Pins {
         constexpr uint8_t AIN1 = 4;

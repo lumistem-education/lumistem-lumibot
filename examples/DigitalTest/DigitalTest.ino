@@ -1,6 +1,6 @@
-#include <LumiBot.h>
+#include <LumiBOT.h>
 
-LumiBot::GPIO io;
+LumiBOT::GPIO io;
 
 void setup() {
     Serial.begin(115200);

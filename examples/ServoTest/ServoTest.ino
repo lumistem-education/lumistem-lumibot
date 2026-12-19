@@ -1,6 +1,6 @@
-#include <LumiBot.h>
+#include <LumiBOT.h>
 
-LumiBot::Servo servo;
+LumiBOT::Servo servo;
 
 void setup() {
     Serial.begin(115200);
