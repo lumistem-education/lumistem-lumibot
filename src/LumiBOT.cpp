@@ -71,11 +71,11 @@ namespace LumiBOT {
     }
 
     void DriverTrain::forward(int speed) {
-        drive(speed, speed);
+        drive(-speed, -speed);
     }
 
     void DriverTrain::backward(int speed) {
-        drive(-speed, -speed);
+        drive(speed, speed);
     }
 
     void DriverTrain::turnLeft(int speed) {
